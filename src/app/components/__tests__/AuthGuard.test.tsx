@@ -136,7 +136,7 @@ describe('AuthGuard Component', () => {
   it('should not render children when not authenticated', async () => {
     ;(localStorage.getItem as jest.Mock).mockReturnValue(null)
     
-    const { container } = render(
+    render(
       <AuthGuard>
         <div data-testid="protected-content">Protected Content</div>
       </AuthGuard>

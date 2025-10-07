@@ -13,7 +13,7 @@ interface request {
   }
   
 
-export default function dashboard() {
+export default function Dashboard() {
     const [data, setData] = useState<request[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -57,8 +57,8 @@ export default function dashboard() {
                                 </div>
                                 <div className={styles.fileCard}>
                                 <h1 style={{textAlign: "center", fontSize: 25}}>Top Employees</h1>
-                                {data[0].topEmployees.map((employees) => (
-                                    <div style={{justifyContent: "space-between", display: "flex", fontSize: 20, marginTop: 15}}>
+                                {data[0].topEmployees.map((employees, index) => (
+                                    <div key={index} style={{justifyContent: "space-between", display: "flex", fontSize: 20, marginTop: 15}}>
                                         <p style={{width: "70%"}}>{employees[0]}</p>
                                         <p>{employees[1]}</p>
                                     </div>
@@ -66,8 +66,8 @@ export default function dashboard() {
                                 </div>
                                 <div className={styles.fileCard}>
                                 <h1 style={{textAlign: "center", fontSize: 25}}>Top Skills</h1>
-                                {data[0].topSkills.map((skills) => (
-                                    <div style={{justifyContent: "space-between", display: "flex", fontSize: 20, marginTop: 15}}>
+                                {data[0].topSkills.map((skills, index) => (
+                                    <div key={index} style={{justifyContent: "space-between", display: "flex", fontSize: 20, marginTop: 15}}>
                                         <p style={{width: "70%"}}>{skills[0]}</p>
                                         <p>{skills[1]}</p>
                                     </div>
@@ -86,7 +86,7 @@ export default function dashboard() {
                                 </tr>
                             </thead>
                             <tbody>
-                                {data[0].requestInfo.map((request: any) => (
+                                {data[0].requestInfo.map((request: { id: string; created_at: string; requester: string; request_content: string; candidates: string }) => (
                                 <tr key={request.id}>
                                     <td className={styles.nameCell}>{request.created_at}</td>
                                     <td>{request.requester}</td>

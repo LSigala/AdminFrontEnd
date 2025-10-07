@@ -38,7 +38,7 @@ export default function Signup() {
       } else {
         setError("Failed to create account. Please try again.");
       }
-    } catch (error) {
+    } catch {
       setError("An error occurred during signup");
     } finally {
       setLoading(false);

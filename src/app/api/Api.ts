@@ -68,7 +68,7 @@ export async function getEmployee(id: string) {
     }
 }
 
-export async function createEmployee(employeeData: any) {
+export async function createEmployee(employeeData: Record<string, unknown>) {
     await setToken()
     try {
         const response = await axios.post('/employee/create', employeeData);
@@ -78,7 +78,7 @@ export async function createEmployee(employeeData: any) {
     }
 }
 
-export async function updateEmployee(id: number, employeeData: any) {
+export async function updateEmployee(id: number, employeeData: Record<string, unknown>) {
     await setToken()
     try {
         const response = await axios.patch(`/employee/update/${id}`, employeeData);

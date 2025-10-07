@@ -1,8 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { getCVFiles, deleteCVFile } from '../api/Api';
+import { getCVFiles } from '../api/Api';
 import AuthGuard from '../components/AuthGuard';
 import Navbar from '../components/Navbar';
 import styles from './cv-files.module.css';
@@ -22,8 +20,6 @@ export default function CVFilesList() {
   const [cvFiles, setCvFiles] = useState<CVFile[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [deleteLoading, setDeleteLoading] = useState<string | null>(null);
-  const router = useRouter();
 
   useEffect(() => {
     fetchCVFiles();
@@ -38,53 +34,13 @@ export default function CVFilesList() {
       } else {
         setError('Failed to fetch CV files');
       }
-    } catch (error) {
+    } catch {
       setError('Error fetching CV files');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleDelete = async (id: string, fileName: string) => {
-    if (!confirm(`Are you sure you want to delete ${fileName}?`)) {
-      return;
-    }
-
-    try {
-      setDeleteLoading(id);
-      const result = await deleteCVFile(id);
-      if (result && !result.error) {
-        setCvFiles(cvFiles.filter(file => file.id !== id));
-      } else {
-        alert('Failed to delete CV file');
-      }
-    } catch (error) {
-      alert('Error deleting CV file');
-    } finally {
-      setDeleteLoading(null);
-    }
-  };
-
-  const formatFileSize = (bytes: number) => {
-    if (bytes === 0) return '0 Bytes';
-    const k = 1024;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-  };
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString();
-  };
-
-  const handleDownload = (file: CVFile) => {
-    if (file.downloadUrl) {
-      window.open(file.downloadUrl, '_blank');
-    } else {
-      // Fallback: try to download from API endpoint
-      window.open(`/api/cv-files/${file.id}/download`, '_blank');
-    }
-  };
 
   return (
     <AuthGuard>

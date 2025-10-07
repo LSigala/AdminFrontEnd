@@ -1,23 +1,18 @@
 'use client'
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { getEmployee, updateEmployee } from '../../../api/Api';
 import AuthGuard from '../../../components/AuthGuard';
 import Navbar from '../../../components/Navbar';
 import styles from '../../employee-form.module.css';
 
-interface Employee {
-  id: string;
-  name: string;
-  email: string;
-  position: string;
-  seniority: string;
-  location: string;
-  cv?: string;
+export default async function EditEmployee({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  
+  return <EditEmployeeClient id={id} />;
 }
 
-export default function EditEmployee({ params }: { params: { id: string } }) {
+function EditEmployeeClient({ id }: { id: string }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -33,12 +28,13 @@ export default function EditEmployee({ params }: { params: { id: string } }) {
 
   useEffect(() => {
     fetchEmployee();
-  }, [params.id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
 
   const fetchEmployee = async () => {
     try {
       setLoadingData(true);
-      const data = await getEmployee(params.id);
+      const data = await getEmployee(id);
       if (data && !data.error) {
         setFormData({
           name: data[0].name || '',
@@ -51,7 +47,7 @@ export default function EditEmployee({ params }: { params: { id: string } }) {
       } else {
         setError('Failed to load employee data');
       }
-    } catch (error) {
+    } catch {
       setError('Error loading employee data');
     } finally {
       setLoadingData(false);
@@ -72,13 +68,13 @@ export default function EditEmployee({ params }: { params: { id: string } }) {
     setLoading(true);
 
     try {
-      const result = await updateEmployee(Number(params.id), formData);
+      const result = await updateEmployee(Number(id), formData);
       if (result && !result.error && !result.message) {
         router.push('/employees');
       } else {
         setError('Failed to update employee');
       }
-    } catch (error) {
+    } catch {
       setError('Error updating employee');
     } finally {
       setLoading(false);
@@ -209,7 +205,7 @@ export default function EditEmployee({ params }: { params: { id: string } }) {
                    placeholder="e.g., https://example.com/cv.pdf"
                  />
                  <small className={styles.helpText}>
-                   Enter the URL to the employee's CV or resume
+                   Enter the URL to the employee&apos;s CV or resume
                  </small>
                </div>
             </div>

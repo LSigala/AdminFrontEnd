@@ -58,14 +58,14 @@ describe('Auth Utility Functions', () => {
     it('should return false in server-side environment (window undefined)', () => {
       // This test simulates SSR where window is undefined
       const originalWindow = global.window
-      delete (global as any).window
+      delete (global as unknown as { window: unknown }).window
       
       const result = isAuthenticated()
       
       expect(result).toBe(false)
       
       // Restore window
-      ;(global as any).window = originalWindow
+      ;(global as unknown as { window: typeof originalWindow }).window = originalWindow
     })
   })
 
@@ -104,13 +104,13 @@ describe('Auth Utility Functions', () => {
 
     it('should return null in server-side environment', () => {
       const originalWindow = global.window
-      delete (global as any).window
+      delete (global as unknown as { window: unknown }).window
       
       const result = getToken()
       
       expect(result).toBe(null)
       
-      ;(global as any).window = originalWindow
+      ;(global as unknown as { window: typeof originalWindow }).window = originalWindow
     })
   })
 
@@ -138,12 +138,12 @@ describe('Auth Utility Functions', () => {
 
     it('should handle server-side environment gracefully', () => {
       const originalWindow = global.window
-      delete (global as any).window
+      delete (global as unknown as { window: unknown }).window
       
       // Should not throw
       expect(() => clearAuth()).not.toThrow()
       
-      ;(global as any).window = originalWindow
+      ;(global as unknown as { window: typeof originalWindow }).window = originalWindow
     })
   })
 })

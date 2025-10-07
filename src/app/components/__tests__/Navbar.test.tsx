@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { usePathname } from 'next/navigation'
 import Navbar from '../Navbar'
 import * as Api from '../../api/Api'
@@ -9,8 +9,8 @@ jest.mock('../../api/Api')
 describe('Navbar Component', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    delete (window as any).location
-    ;(window as any).location = { href: '' }
+    delete (window as unknown as { location: unknown }).location
+    ;(window as unknown as { location: { href: string } }).location = { href: '' }
   })
 
   it('should render navbar with all navigation links', () => {

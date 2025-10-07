@@ -1,7 +1,5 @@
 'use client'
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { uploadCSV, deleteCSV, updateCSV } from '../../api/Api';
 import AuthGuard from '../../components/AuthGuard';
 import Navbar from '../../components/Navbar';
@@ -15,8 +13,7 @@ export default function CSVUpload() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  const [uploadResults, setUploadResults] = useState<any>(null);
-  const router = useRouter();
+  const [, setUploadResults] = useState<{ success: boolean; message: string } | null>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -76,7 +73,7 @@ export default function CSVUpload() {
         const action = mode === 'upload' ? 'upload' : mode === 'delete' ? 'delete' : 'update';
         setError(`Failed to ${action} CSV file: ` + result);
       }
-    } catch (error) {
+    } catch {
       const action = mode === 'upload' ? 'uploading' : mode === 'delete' ? 'deleting' : 'updating';
       setError(`Error ${action} CSV file`);
     } finally {
@@ -194,7 +191,7 @@ export default function CSVUpload() {
                   <li>File format: CSV (Comma Separated Values)</li>
                   <li>Maximum file size: 5MB</li>
                   <li>Required column: email (employees will be deleted by email)</li>
-                  <li>First row should contain column header: "email"</li>
+                  <li>First row should contain column header: &quot;email&quot;</li>
                   <li><strong>Warning:</strong> This action will permanently delete employees from the database</li>
                   <li>Ensure email addresses are correct before proceeding</li>
                 </ul>

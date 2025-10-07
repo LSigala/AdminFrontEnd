@@ -24,8 +24,8 @@ describe('Login Page', () => {
     localStorage.clear()
     ;(useRouter as jest.Mock).mockReturnValue(mockRouter)
     ;(useSearchParams as jest.Mock).mockReturnValue(mockSearchParams)
-    delete (window as any).location
-    ;(window as any).location = { href: '' }
+    delete (window as unknown as { location: unknown }).location
+    ;(window as unknown as { location: { href: string } }).location = { href: '' }
   })
 
   it('should render login form', () => {

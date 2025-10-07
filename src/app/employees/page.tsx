@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { getEmployees, deleteEmployee } from '../api/Api';
 import AuthGuard from '../components/AuthGuard';
@@ -27,7 +26,6 @@ export default function EmployeesList() {
   const [userDeleteId, setUserDeleteId] = useState("");
   const [deleteLoading, setDeleteLoading] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const router = useRouter();
 
   useEffect(() => {
     fetchEmployees();
@@ -58,7 +56,7 @@ export default function EmployeesList() {
       } else {
         setError('Failed to fetch employees');
       }
-    } catch (error) {
+    } catch {
       setError('Error fetching employees');
     } finally {
       setLoading(false);
@@ -82,7 +80,7 @@ export default function EmployeesList() {
       } else {
         alert('Failed to delete employee');
       }
-    } catch (error) {
+    } catch {
       alert('Error deleting employee');
     } finally {
       setDeleteLoading(null);

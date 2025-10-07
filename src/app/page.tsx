@@ -1,17 +1,16 @@
 'use client'
-import { useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { logUserIn } from "./api/Api";
 import styles from "./page.module.css";
 
-export default function Login() {
+function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -36,7 +35,7 @@ export default function Login() {
       } else {
         setError("Invalid email or password");
       }
-    } catch (error) {
+    } catch {
       setError("An error occurred during login");
     } finally {
       setLoading(false);
@@ -105,7 +104,7 @@ export default function Login() {
 
         <div className={styles.footer}>
           <p className={styles.footerText}>
-            Don't have an account?{" "}
+            Don&apos;t have an account?{" "}
             <Link href="/signup" className={styles.link}>
               Sign up here
             </Link>
@@ -113,5 +112,21 @@ export default function Login() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function Login() {
+  return (
+    <Suspense fallback={
+      <div className={styles.container}>
+        <div className={styles.card}>
+          <div className={styles.header}>
+            <h1 className={styles.title}>Loading...</h1>
+          </div>
+        </div>
+      </div>
+    }>
+      <LoginForm />
+    </Suspense>
   );
 }

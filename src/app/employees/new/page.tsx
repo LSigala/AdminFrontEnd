@@ -1,7 +1,6 @@
 'use client'
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { createEmployee } from '../../api/Api';
 import AuthGuard from '../../components/AuthGuard';
 import Navbar from '../../components/Navbar';
@@ -40,7 +39,7 @@ export default function NewEmployee() {
       } else {
         setError('Failed to create employee');
       }
-    } catch (error) {
+    } catch {
       setError('Error creating employee');
     } finally {
       setLoading(false);
@@ -158,7 +157,7 @@ export default function NewEmployee() {
                    placeholder="e.g., https://example.com/cv.pdf"
                  />
                  <small className={styles.helpText}>
-                   Enter the URL to the employee's CV or resume
+                   Enter the URL to the employee&apos;s CV or resume
                  </small>
                </div>
             </div>
