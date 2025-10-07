@@ -1,0 +1,105 @@
+'use client'
+import { useEffect, useState } from "react";
+import { metrics } from "../api/Api";
+import Navbar from '../components/Navbar';
+import styles from './dashboard.module.css';
+import AuthGuard from "../components/AuthGuard";
+
+interface request {
+    requestInfo: [];
+    requests_number: number;
+    topEmployees: [];
+    topSkills: [];
+  }
+  
+
+export default function dashboard() {
+    const [data, setData] = useState<request[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    const fetchData = async () => {
+        try {
+            setLoading(true);
+            const response = await metrics()
+            setData(response)
+        } catch (error) {
+            console.log(error)
+        } finally {
+            setLoading(false);
+        }
+    }
+        
+    useEffect(() => {
+        fetchData()
+    }, []);
+
+    return (
+        <AuthGuard>
+        <Navbar />
+            <div className={styles.container}>
+                <div className={styles.header}>
+                    <h1 className={styles.title}>Dashboard</h1>
+                </div>
+                {loading ? (
+                    <div className={styles.loading}>
+                        <div className={styles.spinner}></div>
+                        <p>Loading employees...</p>
+                    </div>
+                ) : (
+                    <div>
+                        <div style={{display: "flex", justifyContent: "space-between"}}>
+                            <div className={styles.filesGrid}>
+                                <div className={styles.fileCard}>
+                                <h1 style={{textAlign: "center", fontSize: 25}}>Total Number Of Requests</h1>
+                                    <div style={{marginTop: "25%", fontSize: 50, textAlign: "center"}}>
+                                        {data[0].requests_number}
+                                    </div>
+                                </div>
+                                <div className={styles.fileCard}>
+                                <h1 style={{textAlign: "center", fontSize: 25}}>Top Employees</h1>
+                                {data[0].topEmployees.map((employees) => (
+                                    <div style={{justifyContent: "space-between", display: "flex", fontSize: 20, marginTop: 15}}>
+                                        <p style={{width: "70%"}}>{employees[0]}</p>
+                                        <p>{employees[1]}</p>
+                                    </div>
+                                ))}
+                                </div>
+                                <div className={styles.fileCard}>
+                                <h1 style={{textAlign: "center", fontSize: 25}}>Top Skills</h1>
+                                {data[0].topSkills.map((skills) => (
+                                    <div style={{justifyContent: "space-between", display: "flex", fontSize: 20, marginTop: 15}}>
+                                        <p style={{width: "70%"}}>{skills[0]}</p>
+                                        <p>{skills[1]}</p>
+                                    </div>
+                                ))}
+                                </div>
+                            </div>
+                        </div>
+                        <div className={styles.tableContainer}>
+                            <table className={styles.table}>
+                            <thead>
+                                <tr>
+                                <th>Created At</th>
+                                <th>Requester</th>
+                                <th>Request Content</th>
+                                <th>Employees Requested</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {data[0].requestInfo.map((request: any) => (
+                                <tr key={request.id}>
+                                    <td className={styles.nameCell}>{request.created_at}</td>
+                                    <td>{request.requester}</td>
+                                    <td>{request.request_content}</td>
+                                    <td>{request.candidates}</td>
+                                </tr>
+                                ))}
+                            </tbody>
+                            </table>
+                        </div>
+                    </div>
+                )}
+            </div>
+        </AuthGuard>
+    );
+}

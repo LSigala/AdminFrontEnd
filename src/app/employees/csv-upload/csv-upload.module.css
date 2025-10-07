@@ -1,0 +1,506 @@
+.container {
+  padding: 20px;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.title {
+  margin: 0;
+  color: #333;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.backButton {
+  background: #6c757d;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.backButton:hover {
+  background: #5a6268;
+  transform: translateY(-1px);
+}
+
+.formContainer {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 30px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-weight: 500;
+  color: #374151;
+  font-size: 14px;
+}
+
+.fileInputContainer {
+  position: relative;
+}
+
+.fileInput {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.fileInputLabel {
+  display: inline-block;
+  background: #f8f9fa;
+  border: 2px dashed #dee2e6;
+  padding: 40px 20px;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  color: #495057;
+}
+
+.fileInputLabel:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.fileInfo {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.fileInfo p {
+  margin: 4px 0;
+  color: #495057;
+}
+
+.templateSection {
+  background: #e7f3ff;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+}
+
+.templateSection h3 {
+  margin: 0 0 8px 0;
+  color: #004085;
+  font-size: 16px;
+}
+
+.templateSection p {
+  margin: 0 0 12px 0;
+  color: #004085;
+  font-size: 14px;
+}
+
+.templateButton {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.templateButton:hover {
+  background: #0056b3;
+}
+
+.requirements {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #17a2b8;
+}
+
+.requirements h3 {
+  margin: 0 0 12px 0;
+  color: #495057;
+  font-size: 16px;
+}
+
+.requirements ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #6c757d;
+}
+
+.requirements li {
+  margin: 4px 0;
+}
+
+.error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.results {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.results h3 {
+  margin: 0 0 16px 0;
+  color: #495057;
+  font-size: 18px;
+}
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.resultItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+}
+
+.resultLabel {
+  font-size: 12px;
+  color: #6c757d;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.resultValue {
+  font-size: 24px;
+  font-weight: 700;
+  color: #495057;
+}
+
+.resultValueSuccess {
+  font-size: 24px;
+  font-weight: 700;
+  color: #28a745;
+}
+
+.resultValueInfo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #17a2b8;
+}
+
+.resultValueError {
+  font-size: 24px;
+  font-weight: 700;
+  color: #dc3545;
+}
+
+.errorDetails {
+  margin-top: 16px;
+  padding: 16px;
+  background: #fef2f2;
+  border-radius: 6px;
+  border: 1px solid #fecaca;
+}
+
+.errorDetails h4 {
+  margin: 0 0 8px 0;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.errorDetails ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #721c24;
+}
+
+.errorDetails li {
+  margin: 4px 0;
+  font-size: 12px;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.cancelButton {
+  background: #6c757d;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.cancelButton:hover {
+  background: #5a6268;
+  transform: translateY(-1px);
+}
+
+.submitButton {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.submitButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.modeSelector {
+  display: flex;
+  gap: 8px;
+  background: #f8f9fa;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.modeButton {
+  background: transparent;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #6c757d;
+}
+
+.modeButton:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.modeButtonActive {
+  background: white;
+  color: #495057;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.deleteButton {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #c82333 0%, #bd2130 100%) !important;
+  box-shadow: 0 10px 20px rgba(220, 53, 69, 0.3) !important;
+}
+
+.updateButton {
+  background: linear-gradient(135deg, #fd7e14 0%, #e85d04 100%) !important;
+}
+
+.updateButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e85d04 0%, #d45087 100%) !important;
+  box-shadow: 0 10px 20px rgba(253, 126, 20, 0.3) !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .buttonGroup {
+    flex-direction: column;
+  }
+
+  .formContainer {
+    padding: 20px;
+  }
+
+  .resultsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modeSelector {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .container {
+    background: #1a1a1a;
+  }
+
+  .header, .formContainer {
+    background: #2d2d2d;
+    color: #f9fafb;
+  }
+
+  .title {
+    color: #f9fafb;
+  }
+
+  .label {
+    color: #e5e7eb;
+  }
+
+  .fileInputLabel {
+    background: #374151;
+    border-color: #4b5563;
+    color: #e5e7eb;
+  }
+
+  .fileInputLabel:hover {
+    background: #4b5563;
+    border-color: #6b7280;
+  }
+
+  .fileInfo {
+    background: #374151;
+  }
+
+  .fileInfo p {
+    color: #d1d5db;
+  }
+
+  .templateSection {
+    background: #1e3a5f;
+    border-left-color: #60a5fa;
+  }
+
+  .templateSection h3, .templateSection p {
+    color: #dbeafe;
+  }
+
+  .requirements {
+    background: #374151;
+    border-left-color: #17a2b8;
+  }
+
+  .requirements h3 {
+    color: #e5e7eb;
+  }
+
+  .requirements li {
+    color: #d1d5db;
+  }
+
+  .results {
+    background: #374151;
+    border-color: #4b5563;
+  }
+
+  .results h3 {
+    color: #e5e7eb;
+  }
+
+  .resultItem {
+    background: #2d2d2d;
+    border-color: #4b5563;
+  }
+
+  .resultLabel {
+    color: #9ca3af;
+  }
+
+  .resultValue {
+    color: #e5e7eb;
+  }
+
+  .buttonGroup {
+    border-top-color: #4b5563;
+  }
+
+  .modeSelector {
+    background: #374151;
+    border-color: #4b5563;
+  }
+
+  .modeButton {
+    color: #9ca3af;
+  }
+
+  .modeButton:hover {
+    background: #4b5563;
+    color: #e5e7eb;
+  }
+
+  .modeButtonActive {
+    background: #2d2d2d;
+    color: #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+}
+
