@@ -20,6 +20,8 @@ export default function CVFilesList() {
   const [cvFiles, setCvFiles] = useState<CVFile[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   useEffect(() => {
     fetchCVFiles();
@@ -41,6 +43,40 @@ export default function CVFilesList() {
     }
   };
 
+  // Pagination calculations
+  const totalPages = Math.ceil(cvFiles.length / itemsPerPage);
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentItems = cvFiles.slice(indexOfFirstItem, indexOfLastItem);
+
+  const handlePageChange = (pageNumber: number) => {
+    setCurrentPage(pageNumber);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const renderPaginationButtons = () => {
+    const buttons = [];
+    const maxButtons = 5;
+    let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+    const endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+    if (endPage - startPage < maxButtons - 1) {
+      startPage = Math.max(1, endPage - maxButtons + 1);
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      buttons.push(
+        <button
+          key={i}
+          onClick={() => handlePageChange(i)}
+          className={`${styles.pageButton} ${i === currentPage ? styles.activePageButton : ''}`}
+        >
+          {i}
+        </button>
+      );
+    }
+    return buttons;
+  };
 
   return (
     <AuthGuard>
@@ -67,26 +103,54 @@ export default function CVFilesList() {
             <p>No CV files found</p>
           </div>
         ) : (
-          <div className={styles.filesGrid}>
-            {cvFiles.map((file) => (
-              <div key={file.id} className={styles.fileCard}>
-                <div className={styles.fileIcon}>
-                  📄
+          <>
+            <div className={styles.filesGrid}>
+              {currentItems.map((file) => (
+                <div key={file.id} className={styles.fileCard}>
+                  <div className={styles.fileIcon}>
+                    📄
+                  </div>
+                  <div className={styles.fileInfo}>
+                    <h3 className={styles.fileName}>{file.name}</h3>
+                  </div>
+                  <div className={styles.fileActions}>
+                    <button
+                      onClick={() => window.open(file.webViewLink, '_blank')}
+                      className={styles.downloadButton}
+                    >
+                      View File
+                    </button>
+                  </div>
                 </div>
-                <div className={styles.fileInfo}>
-                  <h3 className={styles.fileName}>{file.name}</h3>
-                </div>
-                <div className={styles.fileActions}>
-                  <button
-                    onClick={() => window.open(file.webViewLink, '_blank')}
-                    className={styles.downloadButton}
-                  >
-                    View File
-                  </button>
-                </div>
+              ))}
+            </div>
+            
+            {totalPages > 1 && (
+              <div className={styles.pagination}>
+                <button
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className={styles.paginationButton}
+                >
+                  Previous
+                </button>
+                
+                {renderPaginationButtons()}
+                
+                <button
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className={styles.paginationButton}
+                >
+                  Next
+                </button>
+                
+                <span className={styles.pageInfo}>
+                  Page {currentPage} of {totalPages} ({cvFiles.length} total items)
+                </span>
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
       </div>
     </AuthGuard>

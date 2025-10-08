@@ -1,6 +1,10 @@
 'use client'
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useSession } from '../contexts/SessionContext';
+import { setupApiInterceptor, clearApiInterceptor } from '../utils/apiInterceptor';
+import SessionExpiredModal from './SessionExpiredModal';
+import { logOut } from '../api/Api';
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -10,6 +14,18 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
+  const { showSessionExpired, triggerSessionExpired, hideSessionExpired } = useSession();
+
+  useEffect(() => {
+    // Setup API interceptor to detect session expiration
+    setupApiInterceptor(() => {
+      triggerSessionExpired();
+    });
+
+    return () => {
+      clearApiInterceptor();
+    };
+  }, [triggerSessionExpired]);
 
   useEffect(() => {
     const checkAuth = () => {
@@ -33,6 +49,13 @@ export default function AuthGuard({ children }: AuthGuardProps) {
 
     checkAuth();
   }, [router]);
+
+  const handleLogout = () => {
+    logOut();
+    hideSessionExpired();
+    setIsAuthenticated(false);
+    window.location.href = '/';
+  };
 
   // Show loading spinner while checking authentication
   if (isLoading) {
@@ -77,8 +100,17 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   }
 
   // If authenticated, render the protected content
-  return <>{children}</>;
+  return (
+    <>
+      <SessionExpiredModal 
+        isVisible={showSessionExpired} 
+        onLogout={handleLogout}
+      />
+      {children}
+    </>
+  );
 }
+
 
 
 

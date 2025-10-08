@@ -19,6 +19,7 @@
     max-width: 500px; /* Max width for larger screens */
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
   }
 
   .closeButton:hover,
@@ -54,4 +55,10 @@
     cursor: pointer;
     font-size: 16px;
     margin-left: 10px;
+  }
+
+  .modalIcon {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 10px;
   }

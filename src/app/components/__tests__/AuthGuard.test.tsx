@@ -1,6 +1,18 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import { useRouter } from 'next/navigation'
 import AuthGuard from '../AuthGuard'
+import { SessionProvider } from '../../contexts/SessionContext'
+
+// Mock the API module
+jest.mock('../../api/Api', () => ({
+  logOut: jest.fn(),
+}))
+
+// Mock the API interceptor
+jest.mock('../../utils/apiInterceptor', () => ({
+  setupApiInterceptor: jest.fn(),
+  clearApiInterceptor: jest.fn(),
+}))
 
 describe('AuthGuard Component', () => {
   const mockPush = jest.fn()
@@ -21,9 +33,11 @@ describe('AuthGuard Component', () => {
     ;(localStorage.getItem as jest.Mock).mockReturnValue('test-token')
     
     render(
-      <AuthGuard>
-        <div>Protected Content</div>
-      </AuthGuard>
+      <SessionProvider>
+        <AuthGuard>
+          <div>Protected Content</div>
+        </AuthGuard>
+      </SessionProvider>
     )
     
     // The loading state resolves very quickly, so we check that either loading or content is shown
@@ -36,9 +50,11 @@ describe('AuthGuard Component', () => {
     ;(localStorage.getItem as jest.Mock).mockReturnValue('test-token')
     
     render(
-      <AuthGuard>
-        <div>Protected Content</div>
-      </AuthGuard>
+      <SessionProvider>
+        <AuthGuard>
+          <div>Protected Content</div>
+        </AuthGuard>
+      </SessionProvider>
     )
     
     await waitFor(() => {
@@ -52,9 +68,11 @@ describe('AuthGuard Component', () => {
     ;(localStorage.getItem as jest.Mock).mockReturnValue(null)
     
     render(
-      <AuthGuard>
-        <div>Protected Content</div>
-      </AuthGuard>
+      <SessionProvider>
+        <AuthGuard>
+          <div>Protected Content</div>
+        </AuthGuard>
+      </SessionProvider>
     )
     
     await waitFor(() => {
@@ -68,9 +86,11 @@ describe('AuthGuard Component', () => {
     ;(localStorage.getItem as jest.Mock).mockReturnValue('')
     
     render(
-      <AuthGuard>
-        <div>Protected Content</div>
-      </AuthGuard>
+      <SessionProvider>
+        <AuthGuard>
+          <div>Protected Content</div>
+        </AuthGuard>
+      </SessionProvider>
     )
     
     await waitFor(() => {
@@ -82,9 +102,11 @@ describe('AuthGuard Component', () => {
     ;(localStorage.getItem as jest.Mock).mockReturnValue('   ')
     
     render(
-      <AuthGuard>
-        <div>Protected Content</div>
-      </AuthGuard>
+      <SessionProvider>
+        <AuthGuard>
+          <div>Protected Content</div>
+        </AuthGuard>
+      </SessionProvider>
     )
     
     await waitFor(() => {
@@ -100,9 +122,11 @@ describe('AuthGuard Component', () => {
     const consoleSpy = jest.spyOn(console, 'error').mockImplementation()
     
     render(
-      <AuthGuard>
-        <div>Protected Content</div>
-      </AuthGuard>
+      <SessionProvider>
+        <AuthGuard>
+          <div>Protected Content</div>
+        </AuthGuard>
+      </SessionProvider>
     )
     
     await waitFor(() => {
@@ -119,9 +143,11 @@ describe('AuthGuard Component', () => {
     ;(localStorage.getItem as jest.Mock).mockReturnValue('test-token')
     
     render(
-      <AuthGuard>
-        <div>Protected Content</div>
-      </AuthGuard>
+      <SessionProvider>
+        <AuthGuard>
+          <div>Protected Content</div>
+        </AuthGuard>
+      </SessionProvider>
     )
     
     // Wait for authentication to complete and content to render
@@ -137,9 +163,11 @@ describe('AuthGuard Component', () => {
     ;(localStorage.getItem as jest.Mock).mockReturnValue(null)
     
     render(
-      <AuthGuard>
-        <div data-testid="protected-content">Protected Content</div>
-      </AuthGuard>
+      <SessionProvider>
+        <AuthGuard>
+          <div data-testid="protected-content">Protected Content</div>
+        </AuthGuard>
+      </SessionProvider>
     )
     
     await waitFor(() => {
@@ -154,9 +182,11 @@ describe('AuthGuard Component', () => {
     ;(localStorage.getItem as jest.Mock).mockReturnValue('valid-token')
     
     render(
-      <AuthGuard>
-        <div>Protected Content</div>
-      </AuthGuard>
+      <SessionProvider>
+        <AuthGuard>
+          <div>Protected Content</div>
+        </AuthGuard>
+      </SessionProvider>
     )
     
     await waitFor(() => {

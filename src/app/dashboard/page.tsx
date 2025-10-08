@@ -16,6 +16,8 @@ interface request {
 export default function Dashboard() {
     const [data, setData] = useState<request[]>([]);
     const [loading, setLoading] = useState(true);
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 10;
 
     const fetchData = async () => {
         try {
@@ -32,6 +34,42 @@ export default function Dashboard() {
     useEffect(() => {
         fetchData()
     }, []);
+
+    // Pagination calculations for requestInfo table
+    const requestInfo = data.length > 0 ? data[0].requestInfo : [];
+    const totalPages = Math.ceil(requestInfo.length / itemsPerPage);
+    const indexOfLastItem = currentPage * itemsPerPage;
+    const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+    const currentRequests = requestInfo.slice(indexOfFirstItem, indexOfLastItem);
+
+    const handlePageChange = (pageNumber: number) => {
+        setCurrentPage(pageNumber);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const renderPaginationButtons = () => {
+        const buttons = [];
+        const maxButtons = 5;
+        let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+        const endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+        if (endPage - startPage < maxButtons - 1) {
+            startPage = Math.max(1, endPage - maxButtons + 1);
+        }
+
+        for (let i = startPage; i <= endPage; i++) {
+            buttons.push(
+                <button
+                    key={i}
+                    onClick={() => handlePageChange(i)}
+                    className={`${styles.pageButton} ${i === currentPage ? styles.activePageButton : ''}`}
+                >
+                    {i}
+                </button>
+            );
+        }
+        return buttons;
+    };
 
     return (
         <AuthGuard>
@@ -86,17 +124,43 @@ export default function Dashboard() {
                                 </tr>
                             </thead>
                             <tbody>
-                                {data[0].requestInfo.map((request: { id: string; created_at: string; requester: string; request_content: string; candidates: string }) => (
+                                {currentRequests.map((request: { id: string; created_at: string; requester: string; request_content: string; candidates: string }) => (
                                 <tr key={request.id}>
                                     <td className={styles.nameCell}>{request.created_at}</td>
                                     <td>{request.requester}</td>
-                                    <td>{request.request_content}</td>
+                                    <td>{request.request_content.includes("<p>") ? request.request_content.replace("<p>", "").replace("</p>", "") : request.request_content}</td>
                                     <td>{request.candidates}</td>
                                 </tr>
                                 ))}
                             </tbody>
                             </table>
                         </div>
+
+                        {totalPages > 1 && (
+                            <div className={styles.pagination}>
+                                <button
+                                    onClick={() => handlePageChange(currentPage - 1)}
+                                    disabled={currentPage === 1}
+                                    className={styles.paginationButton}
+                                >
+                                    Previous
+                                </button>
+                                
+                                {renderPaginationButtons()}
+                                
+                                <button
+                                    onClick={() => handlePageChange(currentPage + 1)}
+                                    disabled={currentPage === totalPages}
+                                    className={styles.paginationButton}
+                                >
+                                    Next
+                                </button>
+                                
+                                <span className={styles.pageInfo}>
+                                    Page {currentPage} of {totalPages} ({requestInfo.length} total items)
+                                </span>
+                            </div>
+                        )}
                     </div>
                 )}
             </div>

@@ -26,6 +26,8 @@ export default function EmployeesList() {
   const [userDeleteId, setUserDeleteId] = useState("");
   const [deleteLoading, setDeleteLoading] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   useEffect(() => {
     fetchEmployees();
@@ -45,6 +47,8 @@ export default function EmployeesList() {
       );
       setFilteredEmployees(filtered);
     }
+    // Reset to first page when search changes
+    setCurrentPage(1);
   }, [employees, searchQuery]);
 
   const fetchEmployees = async () => {
@@ -87,6 +91,40 @@ export default function EmployeesList() {
     }
   };
 
+  // Pagination calculations
+  const totalPages = Math.ceil(filteredEmployees.length / itemsPerPage);
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentEmployees = filteredEmployees.slice(indexOfFirstItem, indexOfLastItem);
+
+  const handlePageChange = (pageNumber: number) => {
+    setCurrentPage(pageNumber);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const renderPaginationButtons = () => {
+    const buttons = [];
+    const maxButtons = 5;
+    let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+    const endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+    if (endPage - startPage < maxButtons - 1) {
+      startPage = Math.max(1, endPage - maxButtons + 1);
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      buttons.push(
+        <button
+          key={i}
+          onClick={() => handlePageChange(i)}
+          className={`${styles.pageButton} ${i === currentPage ? styles.activePageButton : ''}`}
+        >
+          {i}
+        </button>
+      );
+    }
+    return buttons;
+  };
 
   return (
     <AuthGuard>
@@ -146,61 +184,89 @@ export default function EmployeesList() {
             )}
           </div>
         ) : (
-          <div className={styles.tableContainer}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Position</th>
-                  <th>Seniority</th>
-                  <th>Location</th>
-                  <th>CV</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredEmployees.map((employee) => (
-                  <tr key={employee.id}>
-                    <td className={styles.nameCell}>{employee.name}</td>
-                    <td>{employee.email}</td>
-                    <td>{employee.position}</td>
-                    <td>{employee.seniority}</td>
-                    <td>{employee.location}</td>
-                    <td>
-                      {employee.cv ? (
-                        <a 
-                          href={employee.cv} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className={styles.cvLink}
-                        >
-                          View CV
-                        </a>
-                      ) : (
-                        <span className={styles.noCv}>No CV</span>
-                      )}
-                    </td>
-                    <td className={styles.actionsCell}>
-                      <Link 
-                        href={`/employees/edit/${employee.id}`}
-                        className={styles.editButton}
-                      >
-                        Edit
-                      </Link>
-                      <button
-                        onClick={() => handleDeleteConfirmation(employee.id)}
-                        className={styles.deleteButton}
-                        disabled={deleteLoading === employee.id}
-                      >
-                        {deleteLoading === employee.id ? 'Deleting...' : 'Delete'}
-                      </button>
-                    </td>
+          <>
+            <div className={styles.tableContainer}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Position</th>
+                    <th>Seniority</th>
+                    <th>Location</th>
+                    <th>CV</th>
+                    <th>Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {currentEmployees.map((employee) => (
+                    <tr key={employee.id}>
+                      <td className={styles.nameCell}>{employee.name}</td>
+                      <td>{employee.email}</td>
+                      <td>{employee.position}</td>
+                      <td>{employee.seniority}</td>
+                      <td>{employee.location}</td>
+                      <td>
+                        {employee.cv ? (
+                          <a 
+                            href={employee.cv} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className={styles.cvLink}
+                          >
+                            View CV
+                          </a>
+                        ) : (
+                          <span className={styles.noCv}>No CV</span>
+                        )}
+                      </td>
+                      <td className={styles.actionsCell}>
+                        <Link 
+                          href={`/employees/edit/${employee.id}`}
+                          className={styles.editButton}
+                        >
+                          Edit
+                        </Link>
+                        <button
+                          onClick={() => handleDeleteConfirmation(employee.id)}
+                          className={styles.deleteButton}
+                          disabled={deleteLoading === employee.id}
+                        >
+                          {deleteLoading === employee.id ? 'Deleting...' : 'Delete'}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {totalPages > 1 && (
+              <div className={styles.pagination}>
+                <button
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className={styles.paginationButton}
+                >
+                  Previous
+                </button>
+                
+                {renderPaginationButtons()}
+                
+                <button
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className={styles.paginationButton}
+                >
+                  Next
+                </button>
+                
+                <span className={styles.pageInfo}>
+                  Page {currentPage} of {totalPages} ({filteredEmployees.length} total items)
+                </span>
+              </div>
+            )}
+          </>
         )}
       </div>
     </AuthGuard>
